@@ -78,10 +78,10 @@ form.addEventListener("submit",async e=>{
  b.disabled=true;m.className="status";m.textContent="送信しています…";
  try{
   const v=n=>(form.elements[n]&&form.elements[n].value||"").trim();
-  const map={company:1995270144,person:1797041584,email:1766992087,site_url:1447800952,area:1906919547,concern:312722905,monitor:1460260523,selfcheck:1034580171};
+  const map={company:648618627,person:194860351,email:1543557295,site_url:749898729,area:1177275308,concern:1688056047,monitor:1715277624,selfcheck:1052929279};
   const body=new URLSearchParams();
   for(const k in map)body.append("entry."+map[k],v(k));
-  body.append("entry.860837812",form.elements["consent"].checked?"同意する":"");
+  body.append("entry.120212946",form.elements["consent"].checked?"同意する":"");
   await fetch(CONFIG.formAction,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()});
   location.href="thanks.html";
  }catch(err){
