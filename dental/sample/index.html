@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>トップ｜すずなみ台歯科（制作サンプル・架空の医院）</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sample.css">
+</head>
+<body>
+<div class="demo">これは<b>制作サンプル</b>です。「すずなみ台歯科」は架空の医院で、実在しません。<a href="../index.html">サービスの説明に戻る</a></div>
+<header><div class="wrap">
+<a class="name" href="index.html">すずなみ台歯科<small>歯科・小児歯科（架空）</small></a>
+<div class="hcta"><a class="tel" href="#">000-000-0000<small>受付 9:00〜18:00（木・日・祝 休診）</small></a><a class="btn" href="#">Web予約（24時間）</a></div>
+</div>
+<nav class="gnav"><div class="wrap"><a href="index.html" aria-current="page">トップ</a><a href="first.html">初めての方へ</a><a href="index.html#menu">診療案内</a><a href="whitening.html">ホワイトニング</a><a href="index.html#doctor">院長紹介</a><a href="index.html#access">アクセス</a><a href="index.html#recruit">採用情報</a></div></nav>
+</header>
+
+<section class="hs" aria-label="医院の紹介">
+<div class="hs-slides">
+<div class="hs-slide on" style="background-image:url(img/hero1.svg)" role="img" aria-label="明るい待合室のイラスト"></div>
+<div class="hs-slide" style="background-image:url(img/hero2.svg)" role="img" aria-label="診察室のイラスト"></div>
+<div class="hs-slide" style="background-image:url(img/hero3.svg)" role="img" aria-label="受付のイラスト"></div>
+<div class="hs-slide" style="background-image:url(img/hero4.svg)" role="img" aria-label="医院の外観と駐車場のイラスト"></div>
+</div>
+<div class="wrap hs-in">
+<div class="hs-card">
+<div class="chips"><span class="chip">駐車場8台</span><span class="chip">土曜も診療</span><span class="chip">Web予約24時間</span></div>
+<h1>はじめての方も、<br>相談からゆっくりと。</h1>
+<p>すずなみ台駅から歩いて5分の歯科医院です。まずはお話を伺い、治療の進め方と費用をご説明してから始めます。</p>
+<div class="acts"><a class="btn" href="#">Web予約（24時間）</a><a class="btn line" href="first.html">初めての方へ</a></div>
+</div>
+<div class="hs-dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+</div>
+<p class="hs-note">画像はイメージです（実際は医院の写真を使います）</p>
+</section>
+<script>
+(function(){
+  var s=document.querySelectorAll('.hs-slide'),d=document.querySelectorAll('.hs-dots span'),i=0;
+  if(!s.length||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  setInterval(function(){
+    if(document.hidden)return;
+    s[i].classList.remove('on');d[i].classList.remove('on');
+    i=(i+1)%s.length;
+    s[i].classList.add('on');d[i].classList.add('on');
+  },5000);
+})();
+</script>
+
+<section id="hours"><div class="wrap two">
+<div>
+<h2><span class="en">HOURS</span>診療時間</h2>
+<table class="hours"><thead><tr><th></th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th><th>日</th></tr></thead>
+<tbody><tr><th>9:00〜12:30</th><td class="o">●</td><td class="o">●</td><td class="o">●</td><td class="x">休</td><td class="o">●</td><td class="o">●</td><td class="x">休</td></tr>
+<tr><th>14:00〜18:30</th><td class="o">●</td><td class="o">●</td><td class="o">●</td><td class="x">休</td><td class="o">●</td><td class="o">▲</td><td class="x">休</td></tr></tbody></table>
+<p class="small">▲ 土曜の午後は17:00まで。祝日は休診です。Googleマップの診療時間も同じ内容に合わせています。</p>
+</div>
+<div>
+<h2><span class="en">NEWS</span>お知らせ</h2>
+<ul class="news">
+<li><time>2026.12.10</time><span class="new">NEW</span><span>年末年始の休診：12月29日〜1月4日</span></li>
+<li><time>2026.11.20</time><span>12月の土曜午後は16:00までの受付です</span></li>
+<li><time>2026.11.02</time><span>歯科衛生士を募集しています（採用情報）</span></li>
+</ul>
+<p class="small">お知らせは新しい3件だけを表示します。</p>
+</div>
+</div></section>
+
+<section class="beige" id="menu"><div class="wrap">
+<h2><span class="en">MENU</span>診療案内</h2>
+<div class="cards">
+<a class="cardx" href="#"><span class="tagx">保険診療</span><h3>むし歯・歯周病の治療</h3><p>むし歯・歯周病の治療。できるだけ削る量を少なくする方針で、治療の前にご説明します。</p></a>
+<a class="cardx" href="#"><span class="tagx">保険診療</span><h3>お子さまの歯の治療</h3><p>はじめは診療台に慣れるところから。保護者の方も一緒に診療室に入れます。</p></a>
+<a class="cardx" href="#"><span class="tagx">保険・自費</span><h3>定期検診・クリーニング</h3><p>歯科衛生士によるクリーニングと、歯みがきのご提案。お口の状態によって保険と自費が分かれるため、受付でご説明します。</p></a>
+<a class="cardx" href="whitening.html"><span class="tagx jihi">自由診療</span><h3>ホワイトニング</h3><p>費用・期間・主なリスクを表にしています。</p></a>
+</div>
+</div></section>
+
+<section id="first"><div class="wrap">
+<h2><span class="en">FIRST VISIT</span>初めての方へ</h2>
+<ol class="steps">
+<li><h3>ご予約</h3><p>電話かWeb予約で。急な痛みの方は、お電話でお伝えください。</p></li>
+<li><h3>問診とお話</h3><p>気になっていること、治療のご希望を伺います。</p></li>
+<li><h3>検査とご説明</h3><p>レントゲンなどの結果を見ながら、治療の進め方と費用をご説明します。</p></li>
+</ol>
+<p><a class="btn line" href="first.html">初診の流れをくわしく見る</a></p>
+</div></section>
+
+<section class="beige" id="doctor"><div class="wrap">
+<h2><span class="en">DOCTOR</span>院長あいさつ</h2>
+<div class="doc"><div class="face"><svg viewBox="0 0 200 200" role="img" aria-label="院長の写真が入る場所（イラスト）"><rect width="200" height="200" fill="#e6f1ea"/><circle cx="100" cy="84" r="38" fill="#f3d9c3"/><path d="M62 78c0-30 76-30 76 0-10-12-66-12-76 0z" fill="#4a3b30"/><path d="M40 200c6-46 34-64 60-64s54 18 60 64z" fill="#fff"/><path d="M92 140h16l-8 30z" fill="#3f7d64"/></svg></div>
+<div><p style="margin-top:0"><b>院長　見本 太郎（架空）</b></p>
+<p>「歯医者は痛いところ」と感じている方にこそ、まずはお話をしに来ていただきたいと思っています。治療を始める前に、今の歯の状態と、いくつかの進め方、それぞれの費用をお伝えし、ご自身で選んでいただくことを大切にしています。</p>
+<p class="small">経歴：〇〇大学歯学部卒業、〇〇歯科医院勤務を経て開院（架空）</p></div>
+</div>
+</div></section>
+
+<section id="access"><div class="wrap">
+<h2><span class="en">ACCESS</span>アクセス</h2>
+<div class="access"><div class="map">ここにGoogleマップが入ります</div>
+<div class="box"><p style="margin:0 0 6px"><b>〒000-0000 架空県すずなみ市すずなみ台1-2-3</b></p><p style="margin:0">すずなみ台駅 南口から歩いて5分／駐車場8台（医院の裏）</p><p class="small">お車の方は、駐車場の番号を受付でお伝えください。</p></div></div>
+</div></section>
+
+<section class="beige" id="recruit"><div class="wrap">
+<h2><span class="en">RECRUIT</span>採用情報</h2>
+<div class="box"><p style="margin:0 0 8px"><b>歯科衛生士（常勤・パート）を募集しています</b></p>
+<table class="fee"><tr><th>給与</th><td>常勤 月給〇〇万〜〇〇万円／パート 時給〇〇〇〇円〜（経験により決定・架空）</td></tr>
+<tr><th>勤務時間</th><td>9:00〜18:30（休憩あり）／土曜は17:00まで</td></tr>
+<tr><th>休日</th><td>木・日・祝、夏季・年末年始</td></tr>
+<tr><th>見学</th><td>見学だけでも歓迎です。お電話かフォームでご連絡ください。</td></tr></table></div>
+</div></section>
+
+<footer><div class="wrap">
+<p style="margin:0 0 6px;font-weight:700">すずなみ台歯科（架空の医院）</p>
+<p style="margin:0">〒000-0000 架空県すずなみ市すずなみ台1-2-3／駐車場 8台／TEL 000-000-0000</p>
+<p class="small" style="color:#d6e6dc;margin:8px 0 0">このサイトは制作サンプルです。医院名・住所・電話番号・料金はすべて架空のものです。</p>
+</div></footer>
+<nav class="spbar" aria-label="予約とアクセス">
+<a class="tel2" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>電話予約</a>
+<a class="main" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Web予約</a>
+<a href="index.html#hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>診療時間</a>
+<a href="index.html#access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>アクセス</a>
+</nav>
+</body>
+</html>
