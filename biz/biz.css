@@ -1,0 +1,45 @@
+.hero2 .art {
+  width: 100%;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, var(--mint) 64%, transparent 64.3%);
+  aspect-ratio: 1.12;
+}
+.hours {
+  width: 86%;
+  padding: 5%;
+  background: white;
+  border: 0.65cqw solid var(--ink);
+  border-radius: 5cqw;
+  box-shadow: 1.5cqw 1.5cqw var(--ink);
+  font-weight: 700;
+  font-size: 3.6cqw;
+}
+.hours table { width: 100%; text-align: center; border-collapse: collapse; }
+.hours caption { text-align: left; font-size: 5cqw; font-weight: 900; }
+.hours td { color: var(--teal); }
+.hours th, .hours td { border-bottom: 1px solid var(--line); padding: 1cqw 0; }
+.hours strong {
+  display: inline-block;
+  margin: 4cqw 0;
+  padding: 0 3cqw;
+  border-radius: 2em;
+  background: var(--yellow);
+}
+.hours div { display: flex; gap: 2cqw; }
+.hours span {
+  flex: 1;
+  text-align: center;
+  padding: 2cqw 0;
+  border-radius: 2cqw;
+  color: white;
+  background: var(--teal);
+}
+.hours span + span { background: var(--red); }
+.audience { padding: 36px 0; }
+.audience ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.audience li { background: var(--mint); padding: 4px 14px; border-radius: 2em; }
+
+.hero2 h1, .hero h1 { line-height: 1.5; }
+.gauge .num { margin-top: .3em; }
