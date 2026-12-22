@@ -4,21 +4,21 @@ const Q=[
  {id:"mobile",k:"スマホでの見やすさ",max:15,q:"スマホでホームページを開くと、文字は読みやすく、横にずれずに見られますか？",
   o:[["読みやすい",15],["一部見にくいところがある",8],["見にくい・わからない",0]],
   fix:"スマホで読みやすい作りにする。探す人の多くはスマホで見るので、文字の大きさと横ずれを直すだけで離れる人が減ります。"},
- {id:"news",k:"お知らせの新しさ",max:20,q:"休みのお知らせや新しい案内を、ホームページに最後に載せたのはいつですか？",
-  o:[["1か月以内",20],["半年以内",12],["それより前・載せていない",4]],
-  fix:"お知らせを新しくし、受付時間をホームページとGoogleマップで同じ内容にそろえる。止まったお知らせは「今もやっているのかな」と思われる原因になります。"},
- {id:"contact",k:"問い合わせまでの近さ",max:20,q:"スマホでトップページを開いたとき、電話や問い合わせのボタンはどこにありますか？",
+ {id:"news",k:"古い情報が残っていないか",max:20,q:"ホームページに、期限の過ぎたお知らせや、変わる前の情報（料金・時間など）が残っていませんか？",
+  o:[["残っていない",20],["わからない",10],["残っている",0]],
+  fix:"期限の過ぎたお知らせや変わる前の情報を消し、今の内容にそろえる。古い情報が残っていると「今もやっているのかな」と思われる原因になります。"},
+ {id:"contact",k:"受付の入口までの近さ",max:20,q:"スマホでトップページを開いたとき、電話や問い合わせフォームなど、受付の入口はどこにありますか？",
   o:[["最初の画面に見えている",20],["少し下に動かすと見える",12],["ずっと下のほう・わからない",4]],
-  fix:"電話と問い合わせのボタンをスマホの最初の画面に置き、下に動かしても常に見えるようにする。"},
- {id:"price",k:"料金のわかりやすさ",max:15,q:"料金や費用の目安は、トップページから2回のタップ以内で見つかりますか？",
+  fix:"受付の入口（電話・問い合わせフォームなど）をスマホの最初の画面に置き、下に動かしても常に見えるようにする。"},
+ {id:"price",k:"料金のわかりやすさ",max:15,q:"料金や費用の目安（見積もりの場合は、費用の決まり方）は、トップページから2回のタップ以内で見つかりますか？",
   o:[["見つかる",15],["探せば見つかる",8],["載せていない・わからない",0]],
-  fix:"料金や費用の目安を1ページにまとめ、トップから1回で行けるようにする。はじめての方がいちばん知りたいところです。"},
- {id:"first",k:"初めての方への案内",max:15,q:"「初めての方へ」のページに、申し込みから利用までの流れと、よくある質問は載っていますか？",
-  o:[["両方載っている",15],["一部だけ載っている",8],["そのページがない・わからない",0]],
-  fix:"「初めての方へ」のページに、申し込みから利用までの流れとよくある質問をまとめる。"},
- {id:"hours",k:"受付時間・地図のずれ",max:15,q:"ホームページとGoogleマップの、営業時間・受付時間・休みの日は同じですか？",
-  o:[["同じ",15],["わからない",6],["ちがう",0]],
-  fix:"ホームページとGoogleマップの時間と休みをそろえ、変わったら両方を同じ日に直す。"}
+  fix:"料金や費用の目安（見積もりの場合は決まり方）を1ページにまとめ、トップから1回で行けるようにする。"},
+ {id:"first",k:"初めての方への案内",max:15,q:"申し込みから利用までの流れと、よくある質問は、ホームページの中で見つかりますか？",
+  o:[["両方見つかる",15],["一部だけ見つかる",8],["見つからない・わからない",0]],
+  fix:"申し込みから利用までの流れとよくある質問を、見つけやすい場所にまとめる。"},
+ {id:"hours",k:"受付時間・地図のずれ",max:15,q:"ホームページとGoogleマップに載っている営業時間・休みの日は、今の実際と同じですか？",
+  o:[["同じ",15],["わからない",6],["ちがう",0],["Googleマップには載せていない",15]],
+  fix:"ホームページとGoogleマップの時間と休みを今の実際にそろえ、変わったら両方を同じ日に直す。"}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const qs=document.getElementById("qs");
@@ -41,9 +41,10 @@ document.getElementById("check").addEventListener("submit",e=>{
  const u=document.getElementById("u").value.trim();
  document.getElementById("site").textContent=u?u:"ホームページ";
  document.getElementById("score").textContent=score;
- document.getElementById("summary").textContent=score>=80?"よく整っています。お知らせの更新を続けると、さらに安心して選ばれます。":score>=55?"土台はありますが、はじめての方が迷いやすいところがいくつかあります。":"はじめての方が問い合わせの前に離れてしまいやすい状態です。直すと効果が出やすいところがはっきりしています。";
+ document.getElementById("summary").textContent=score>=80?"回答の上では、大きく直したいところは少ない状態です。お知らせの更新を続けると安心です。":score>=55?"土台はありますが、見直したいところがいくつかあります。":"優先して見直したいところがあります。直すところがはっきりしています。";
  document.getElementById("strips").innerHTML=rows.map(r=>`<div class="strip"><b>${esc(r.x.k)}</b><span class="v${r.pts/r.x.max<0.6?" bad":""}">${r.pts} / ${r.x.max}</span></div>`).join("");
- const worst=[...rows].sort((a,b)=>(a.pts/a.x.max)-(b.pts/b.x.max)||(b.x.max-a.x.max)).slice(0,3);
+ const worst=rows.filter(r=>r.pts<r.x.max).sort((a,b)=>(a.pts/a.x.max)-(b.pts/b.x.max)||(b.x.max-a.x.max)).slice(0,3);
+ document.getElementById("no-fix").hidden=worst.length>0;
  document.getElementById("fix").innerHTML=worst.map(r=>`<li><b>${esc(r.x.k)}：</b>${esc(r.x.fix)}</li>`).join("");
  diagnosis=`${score}点 / `+rows.map(r=>`${r.x.k}:${r.label}`).join(" / ");
  if(u&&!document.getElementById("site-url").value)document.getElementById("site-url").value=u;
@@ -70,11 +71,23 @@ async function measure(u){
 
 let diagnosis="未回答";
 const form=document.getElementById("apply-form");
+const industry=form.elements.industry;
+const other=document.getElementById("other-industry");
+function syncIndustry(){
+ const show=industry.value==="その他";
+ document.getElementById("other-field").hidden=!show;
+ other.disabled=!show;
+ other.required=show;
+}
+industry.addEventListener("change",syncIndustry);
+window.addEventListener("pageshow",syncIndustry);
+syncIndustry();
 form.addEventListener("submit",async e=>{
  e.preventDefault();
  const m=document.getElementById("applymsg"),b=document.getElementById("applybtn");
  if(!form.checkValidity()){m.className="status err";m.textContent="必須の項目と、個人情報の取り扱いへの同意を確かめてください。";form.reportValidity();return}
- document.getElementById("selfcheck").value=`業種：${form.elements.industry.value} / ${diagnosis}`;
+ const label=industry.value==="その他"?`その他（${other.value.trim()}）`:industry.value;
+ document.getElementById("selfcheck").value=`業種：${label} / ${diagnosis}`;
  const h=location.hostname,live=((typeof CONFIG!=="undefined"&&CONFIG.liveHosts)||[]).some(x=>h===x||h.endsWith("."+x));
  if(!live||!CONFIG.formAction){m.className="status";m.textContent="公開前のプレビューなので、申し込みは送られていません。";return}
  if(form.elements["bot-field"].value){location.href="../thanks.html";return}

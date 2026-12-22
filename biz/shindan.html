@@ -71,9 +71,10 @@ ol.fix li::marker{color:var(--red);font-weight:700}
 <div class="strips" id="strips"></div>
 </div>
 <div class="measured" id="measured" hidden><b>Googleの計測ツールでの実測（スマホ）</b><p id="mtext" class="sub" style="margin:6px 0 0"></p></div>
-<h3 style="margin-top:34px">まず直したい3つ</h3>
+<h3 style="margin-top:34px">まず見直したいところ（最大3つ）</h3>
 <ol class="fix" id="fix"></ol>
-<p class="sub" style="margin-top:22px;font-size:14px">この点数は、ご回答をもとにした目安です。<br>詳しい診断書では、実際のホームページを見て、受付時間とGoogleマップの食い違い、問い合わせまでの道のり、料金や初めての方への案内などを確かめます。</p>
+<p id="no-fix" hidden>回答の中では、見直したいところは見つかりませんでした。詳しい診断書で、実際のページを確かめます。</p>
+<p class="sub" style="margin-top:22px;font-size:14px">この点数は、ご回答をもとにした独自のセルフチェックの目安です。<br>詳しい診断書では、実際のホームページを見て、受付時間とGoogleマップの食い違い、問い合わせまでの道のり、料金や初めての方への案内などを確かめます。</p>
 </div></section>
 
 <section id="apply" class="alt"><div class="wrap" style="max-width:720px">
@@ -92,12 +93,17 @@ ol.fix li::marker{color:var(--red);font-weight:700}
 <option>歯科医院</option>
 <option>その他</option>
 </select></div>
+<div id="other-field" hidden>
+<div class="field"><label class="req" for="other-industry">業種名（その他を選んだ方）</label>
+<input type="text" id="other-industry" pattern=".*\S.*" disabled></div>
+</div>
 <div class="field"><label class="req" for="company">事業所名</label><input type="text" id="company" name="company" required autocomplete="organization"></div>
 <div class="field"><label class="req" for="person">ご担当者名</label><input type="text" id="person" name="person" required autocomplete="name"></div>
 <div class="field"><label class="req" for="email">メールアドレス</label><input type="email" id="email" name="email" required autocomplete="email"></div>
 <div class="field"><label class="req" for="site-url">ホームページのアドレス</label><input type="url" id="site-url" name="site_url" required inputmode="url" placeholder="https://"></div>
 <div class="field"><label for="area">所在地（市区町村まで、任意）</label><input type="text" id="area" name="area" placeholder="例：さいたま市浦和区"></div>
-<div class="field"><label for="concern">気になっていること（任意）</label><textarea id="concern" name="concern" placeholder="例：お知らせを自分で更新できない、料金のページがわかりにくい"></textarea></div>
+<div class="field"><label for="concern">気になっていること（任意）</label><textarea id="concern" aria-describedby="concern-note" name="concern" placeholder="例：お知らせを自分で更新できない、料金のページがわかりにくい"></textarea>
+<small id="concern-note">お客さまなどの個人情報は書かないでください。</small></div>
 <input type="hidden" name="monitor" value="まずは診断書だけほしい">
 <label class="consent"><input type="checkbox" name="consent" value="同意する" required><span><a href="../privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意します</span></label>
 <p class="status" id="applymsg" aria-live="polite"></p>
