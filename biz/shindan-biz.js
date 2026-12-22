@@ -43,7 +43,7 @@ document.getElementById("check").addEventListener("submit",e=>{
  document.getElementById("score").textContent=score;
  document.getElementById("summary").textContent=score>=80?"回答の上では、大きく直したいところは少ない状態です。お知らせの更新を続けると安心です。":score>=55?"土台はありますが、見直したいところや確かめたいところがいくつかあります。":"優先して見直したい、または確かめたいところがあります。";
  document.getElementById("strips").innerHTML=rows.map(r=>`<div class="strip"><b>${esc(r.x.k)}</b><span class="v${r.pts/r.x.max<0.6?" bad":""}">${r.pts} / ${r.x.max}</span></div>`).join("");
- const isUnknown=r=>r.label.includes("わからない");
+ const isUnknown=r=>r.label==="わからない";
  const unknown=rows.filter(isUnknown);
  const worst=rows.filter(r=>r.pts<r.x.max&&!isUnknown(r)).sort((a,b)=>(a.pts/a.x.max)-(b.pts/b.x.max)||(b.x.max-a.x.max)).slice(0,3);
  document.getElementById("verify").hidden=unknown.length===0;
