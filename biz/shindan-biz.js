@@ -87,6 +87,20 @@ function syncIndustry(){
 industry.addEventListener("change",syncIndustry);
 window.addEventListener("pageshow",syncIndustry);
 syncIndustry();
+function showCompletion(){
+ const heading=document.querySelector("#apply h2");
+ const message=document.querySelector("#apply .sub");
+ form.hidden=true;
+ heading.textContent="お申し込みを送りました";
+ message.replaceChildren(
+  "送信の手続きは終わりました。ただ、こちらに届いたかどうかは、この画面ではお知らせできません。",
+  document.createElement("br"),
+  "数日たっても診断書が届かない場合は、お手数ですが、もう一度お申し込みください。"
+ );
+ heading.tabIndex=-1;
+ heading.focus();
+ heading.scrollIntoView({block:"center"});
+}
 form.addEventListener("submit",async e=>{
  e.preventDefault();
  const m=document.getElementById("applymsg"),b=document.getElementById("applybtn");
@@ -95,7 +109,7 @@ form.addEventListener("submit",async e=>{
  document.getElementById("selfcheck").value=`業種：${label} / ${diagnosis}`;
  const h=location.hostname,live=((typeof CONFIG!=="undefined"&&CONFIG.liveHosts)||[]).some(x=>h===x||h.endsWith("."+x));
  if(!live||!CONFIG.formAction){m.className="status";m.textContent="公開前のプレビューなので、申し込みは送られていません。";return}
- if(form.elements["bot-field"].value){location.href="../thanks.html";return}
+ if(form.elements["bot-field"].value){showCompletion();return}
  b.disabled=true;m.className="status";m.textContent="送信しています…";
  try{
   const v=n=>(form.elements[n]&&form.elements[n].value||"").trim();
@@ -104,7 +118,7 @@ form.addEventListener("submit",async e=>{
   for(const k in map)body.append("entry."+map[k],v(k));
   body.append("entry.120212946",form.elements["consent"].checked?"同意する":"");
   await fetch(CONFIG.formAction,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()});
-  location.href="../thanks.html";
+  showCompletion();
  }catch(err){
   b.disabled=false;m.className="status err";
   m.textContent="送信できませんでした。少し時間をおいて、もう一度お試しください。";
