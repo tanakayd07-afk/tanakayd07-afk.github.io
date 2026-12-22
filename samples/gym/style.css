@@ -42,7 +42,7 @@ a:hover, summary:hover { text-decoration: underline; }
 .secondary { background: transparent; border: 1px solid var(--text); color: var(--text); }
 .banner {
   text-align: center;
-  padding: 8px 20px;
+  padding: 12px 20px;
   font-size: var(--note);
   font-weight: 700;
   color: #000;
@@ -51,6 +51,16 @@ a:hover, summary:hover { text-decoration: underline; }
 header { display: flex; align-items: center; gap: 32px; height: 80px; }
 .brand { font-size: 22px; font-weight: 900; margin-right: auto; }
 .phone { font-size: 20px; }
+figure { position: relative; min-width: 0; }
+figcaption {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  background: rgb(0 0 0 / 65%);
+  color: #fff;
+  font-size: 12px;
+}
 img {
   position: relative;
   display: block;
@@ -142,10 +152,12 @@ footer p, footer small { margin-top: 16px; }
   .button { min-height: 52px; padding-inline: 8px; }
   header .button { flex-shrink: 0; }
   .hero, .trainer, .access, .grid { grid-template-columns: 1fr; }
-  .hero img {
+  .hero figure {
     grid-row: 1;
     width: calc(100% + 40px);
     margin-left: -20px;
+  }
+  .hero img {
     height: auto;
     aspect-ratio: 16 / 10;
   }
@@ -168,7 +180,7 @@ footer p, footer small { margin-top: 16px; }
   li b { display: block; }
   #trial .button { margin-top: 24px; }
   .access { gap: 24px; }
-  .access img { grid-row: 1; }
+  .access figure { grid-row: 1; }
   .map { grid-row: 3; aspect-ratio: 16 / 10; }
   footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
   .dock {
