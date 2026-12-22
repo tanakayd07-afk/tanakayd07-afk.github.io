@@ -166,7 +166,11 @@
             <figcaption>画像はイメージです</figcaption>
           </figure>
         </div>
-        <a href="#" class="btn secondary">Instagramを見る</a>
+        <small class="post-note">※見本のため、投稿の写真はイメージです。</small>
+        <div class="sample-action">
+          <button type="button" class="btn secondary">Instagramを見る</button>
+          <small role="status"></small>
+        </div>
       </section>
       <section id="access">
         <header>
@@ -202,10 +206,24 @@
       </footer>
     </main>
     <div class="bar">
-      <a class="btn" href="#">電話する</a><a class="btn secondary" href="#access">地図を見る</a>
+      <div class="sample-action">
+        <button type="button" class="btn">電話する</button>
+        <small role="status"></small>
+      </div>
+      <a class="btn secondary" href="#access">地図を見る</a>
     </div>
     <script>
-      const toggle = document.querySelector("button");
+      document.querySelectorAll(".sample-action").forEach((action) => {
+        const message = action.querySelector("[role=status]");
+        let timer;
+        action.querySelector("button").onclick = () => {
+          clearTimeout(timer);
+          message.textContent = "見本のため、つながりません";
+          timer = setTimeout(() => (message.textContent = ""), 2000);
+        };
+      });
+
+      const toggle = document.querySelector("aside button");
       const setOpen = (open) => toggle.setAttribute("aria-expanded", open);
       toggle.onclick = () => setOpen(toggle.getAttribute("aria-expanded") !== "true");
       document.querySelector("nav").onclick = () => setOpen(false);

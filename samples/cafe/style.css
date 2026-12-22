@@ -92,7 +92,7 @@ li::before,
 article header {
   color: var(--accent);
 }
-button,
+aside button,
 .bar {
   display: none;
 }
@@ -161,6 +161,28 @@ figcaption {
 .secondary {
   background: var(--paper);
   color: var(--accent);
+}
+.post-note {
+  font-size: 13px;
+}
+.sample-action {
+  position: relative;
+}
+.sample-action button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+.sample-action [role="status"]:not(:empty) {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  width: max-content;
+  padding: 2px 8px;
+  background: var(--paper);
+  border: var(--line);
+  border-radius: 4px;
+  font-size: 12px;
 }
 .btn:hover {
   text-decoration: underline;
@@ -308,7 +330,7 @@ footer strong {
   nav {
     display: none;
   }
-  button {
+  aside button {
     display: block;
     width: 44px;
     height: 44px;
@@ -359,7 +381,8 @@ footer strong {
     grid-template-columns: 1fr 1fr;
     padding-bottom: env(safe-area-inset-bottom);
   }
-  .bar a {
+  .bar .btn {
+    width: 100%;
     height: 56px;
     padding: 0;
   }
