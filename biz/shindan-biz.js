@@ -3,7 +3,7 @@
 const Q=[
  {id:"mobile",k:"スマホでの見やすさ",max:15,q:"スマホでホームページを開くと、文字は読みやすく、横にずれずに見られますか？",
   o:[["読みやすい",15],["一部見にくいところがある",8],["見にくい・わからない",0]],
-  fix:"スマホで読みやすい作りにする。探す人の多くはスマホで見るので、文字の大きさと横ずれを直すだけで離れる人が減ります。"},
+  fix:"文字の大きさと横ずれを直し、スマホで読みやすい作りにする。"},
  {id:"news",k:"古い情報が残っていないか",max:20,q:"ホームページに、期限の過ぎたお知らせや、変わる前の情報（料金・時間など）が残っていませんか？",
   o:[["残っていない",20],["わからない",10],["残っている",0]],
   fix:"期限の過ぎたお知らせや変わる前の情報を消し、今の内容にそろえる。古い情報が残っていると「今もやっているのかな」と思われる原因になります。"},
@@ -17,7 +17,7 @@ const Q=[
   o:[["両方見つかる",15],["一部だけ見つかる",8],["見つからない・わからない",0]],
   fix:"申し込みから利用までの流れとよくある質問を、見つけやすい場所にまとめる。"},
  {id:"hours",k:"受付時間・地図のずれ",max:15,q:"ホームページとGoogleマップに載っている営業時間・休みの日は、今の実際と同じですか？",
-  o:[["同じ",15],["わからない",6],["ちがう",0],["Googleマップには載せていない",15]],
+  o:[["同じ",15],["わからない",6],["ちがう",0],["Googleマップには載せていない（ホームページは実際と同じ）",15]],
   fix:"ホームページとGoogleマップの時間と休みを今の実際にそろえ、変わったら両方を同じ日に直す。"}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -41,9 +41,14 @@ document.getElementById("check").addEventListener("submit",e=>{
  const u=document.getElementById("u").value.trim();
  document.getElementById("site").textContent=u?u:"ホームページ";
  document.getElementById("score").textContent=score;
- document.getElementById("summary").textContent=score>=80?"回答の上では、大きく直したいところは少ない状態です。お知らせの更新を続けると安心です。":score>=55?"土台はありますが、見直したいところがいくつかあります。":"優先して見直したいところがあります。直すところがはっきりしています。";
+ document.getElementById("summary").textContent=score>=80?"回答の上では、大きく直したいところは少ない状態です。お知らせの更新を続けると安心です。":score>=55?"土台はありますが、見直したいところや確かめたいところがいくつかあります。":"優先して見直したい、または確かめたいところがあります。";
  document.getElementById("strips").innerHTML=rows.map(r=>`<div class="strip"><b>${esc(r.x.k)}</b><span class="v${r.pts/r.x.max<0.6?" bad":""}">${r.pts} / ${r.x.max}</span></div>`).join("");
- const worst=rows.filter(r=>r.pts<r.x.max).sort((a,b)=>(a.pts/a.x.max)-(b.pts/b.x.max)||(b.x.max-a.x.max)).slice(0,3);
+ const isUnknown=r=>r.label.includes("わからない");
+ const unknown=rows.filter(isUnknown);
+ const worst=rows.filter(r=>r.pts<r.x.max&&!isUnknown(r)).sort((a,b)=>(a.pts/a.x.max)-(b.pts/b.x.max)||(b.x.max-a.x.max)).slice(0,3);
+ document.getElementById("verify").hidden=unknown.length===0;
+ document.getElementById("verify-list").innerHTML=unknown.map(r=>`<li><b>${esc(r.x.k)}：</b>わからないとのご回答でした。詳しい診断書で確かめます。</li>`).join("");
+ document.getElementById("no-fix-detail").hidden=unknown.length>0;
  document.getElementById("no-fix").hidden=worst.length>0;
  document.getElementById("fix").innerHTML=worst.map(r=>`<li><b>${esc(r.x.k)}：</b>${esc(r.x.fix)}</li>`).join("");
  diagnosis=`${score}点 / `+rows.map(r=>`${r.x.k}:${r.label}`).join(" / ");

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ホームページ無料診断（業種を問いません）｜新しいがみえるホームページ</title>
-<meta name="description" content="6つの質問に答えると、100点満点の点数と、まず直したいところ3つがその場でわかります。">
+<meta name="description" content="6つの質問に答えると、100点満点の点数と、まず見直したいところ（最大3つ）がその場でわかります。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -47,7 +47,7 @@ ol.fix li::marker{color:var(--red);font-weight:700}
 <div class="hero"><div class="wrap">
 <p class="eyebrow">Free check</p>
 <h1>ホームページ無料診断（業種を問いません）</h1>
-<p class="lead"><span class="ln">6つの質問に答えると、100点満点の点数と、<span class="ph">まず直したいところ3つが</span><span class="ph">その場でわかります。</span></span><span class="ln">かかる時間は1分ほどです。<br><span class="ph">そのあと、詳しい診断書（無料）も</span><span class="ph">申し込めます。</span></span><span class="ln">営業のお電話はしません。</span></p>
+<p class="lead"><span class="ln">6つの質問に答えると、100点満点の点数と、<span class="ph">まず見直したいところ（最大3つ）が</span><span class="ph">その場でわかります。</span></span><span class="ln">かかる時間は1分ほどです。<br><span class="ph">そのあと、詳しい診断書（無料）も</span><span class="ph">申し込めます。</span></span><span class="ln">営業のお電話はしません。</span></p>
 </div></div>
 
 <section><div class="wrap">
@@ -73,7 +73,11 @@ ol.fix li::marker{color:var(--red);font-weight:700}
 <div class="measured" id="measured" hidden><b>Googleの計測ツールでの実測（スマホ）</b><p id="mtext" class="sub" style="margin:6px 0 0"></p></div>
 <h3 style="margin-top:34px">まず見直したいところ（最大3つ）</h3>
 <ol class="fix" id="fix"></ol>
-<p id="no-fix" hidden>回答の中では、見直したいところは見つかりませんでした。詳しい診断書で、実際のページを確かめます。</p>
+<p id="no-fix" hidden>回答の中では、見直したいところは見つかりませんでした。<span id="no-fix-detail">詳しい診断書で、実際のページを確かめます。</span></p>
+<div id="verify" hidden>
+<h3 style="margin-top:34px">まず確かめたいところ</h3>
+<ol class="fix" id="verify-list"></ol>
+</div>
 <p class="sub" style="margin-top:22px;font-size:14px">この点数は、ご回答をもとにした独自のセルフチェックの目安です。<br>詳しい診断書では、実際のホームページを見て、受付時間とGoogleマップの食い違い、問い合わせまでの道のり、料金や初めての方への案内などを確かめます。</p>
 </div></section>
 
