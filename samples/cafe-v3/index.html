@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>すずなみ珈琲 | Suzunami</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Noto+Sans+JP:wght@400;500&amp;family=Shippori+Mincho:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="notice">これはHPのデザイン見本です。『すずなみ珈琲』は架空のお店で、実在しません。</div>
+<header>
+  <span class="brand">SUZUNAMI</span>
+  <button aria-controls="links" aria-expanded="false">Menu</button>
+  <nav id="links"><a href="#menu">Menu</a><a href="#beans">Beans</a><a href="#shop">Shop</a><a href="#access">Access</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <div class="title">
+      <h1>Suzunami</h1>
+      <div>COFFEE ROASTERS — EST. 2019</div>
+    </div>
+    <div class="portrait">
+      <p>一杯ずつ、ていねいに。</p>
+      <figure><img src="../cafe/img/cafe-01-hand-drip.jpg" alt="ハンドドリップ"><figcaption>画像はイメージです</figcaption></figure>
+    </div>
+    <div class="intro">
+      <p>すずなみ台駅から歩いて3分。朝8時から開いている、12席の自家焙煎の喫茶店です。</p>
+      <a class="arrow" href="#menu">メニューを見る <span>→</span></a>
+    </div>
+  </div>
+  <section class="concept split">
+    <h2><b>01</b> — Concept</h2>
+    <div>
+      <h3>毎日の一杯に、ちょうどいいを。</h3>
+      <p>焙煎は毎週月曜。いつも焼いて1週間以内の豆を使います。<br>苦すぎない中煎りが中心です。<br>焼き菓子は、店内で毎朝焼いています。<br>コーヒーのおかわりは半額です。</p>
+    </div>
+  </section>
+  <section id="menu">
+    <h2>02 — Menu</h2>
+    <div class="split">
+      <figure><img src="../cafe/img/cafe-02-latte-scone.jpg" alt="カフェラテとスコーン"><figcaption>画像はイメージです</figcaption></figure>
+      <div class="prices">
+        <dl>
+          <dt>ブレンドコーヒー</dt><dd>500</dd>
+          <dt>カフェラテ</dt><dd>580</dd>
+          <dt>季節のシングルオリジン</dt><dd>650</dd>
+          <dt>自家製プリン</dt><dd>480</dd>
+          <dt>モーニング（8:00–11:00）</dt><dd>650</dd>
+        </dl>
+        <small>価格はすべて税込・円</small>
+      </div>
+    </div>
+  </section>
+  <section id="beans">
+    <h2>03 — Beans</h2>
+    <div class="beans">
+      <div><em>Blend</em>すずなみブレンド 100g 900円</div>
+      <div><em>Seasonal</em>季節の豆 100g 1,100円</div>
+    </div>
+    <p>ご注文を受けてから挽いてお渡しします。</p>
+  </section>
+  <section id="shop">
+    <h2>04 — Shop</h2>
+    <figure><img src="../cafe/img/cafe-03-interior.jpg" alt="店内"><figcaption>画像はイメージです</figcaption></figure>
+    <div class="split">
+      <p>カウンター6席、テーブル6席。おひとりでも、ゆっくりどうぞ。</p>
+      <table><tbody>
+        <tr><th>席数</th><td>12席</td></tr><tr><th>Wi-Fi</th><td>あり</td></tr>
+        <tr><th>電源</th><td>なし</td></tr><tr><th>禁煙</th><td>全席禁煙</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+  <section id="access">
+    <h2>05 — Access</h2>
+    <div class="split">
+      <div class="details">
+        <dl>
+          <dt>Open</dt><dd>8:00–18:00（L.O. 17:30）</dd>
+          <dt>Holiday</dt><dd>水曜・第3木曜</dd>
+          <dt>Tel</dt><dd>000-000-0000</dd>
+          <dt>Address</dt><dd>架空県すずなみ市すずなみ台2-3-1</dd>
+        </dl>
+        <a class="arrow" href="#">地図を見る <span>→</span></a>
+      </div>
+      <svg viewBox="0 0 500 280">
+        <path d="M0 200L500 72M160 0L230 280M390 0L345 280" stroke="currentColor"/>
+        <circle cx="218" cy="115" r="9" fill="#C8553D"/>
+        <text x="16" y="260" font-size="14">地図（見本）</text>
+      </svg>
+    </div>
+  </section>
+</main>
+<footer>
+  <div>Suzunami</div>
+  店名・住所・電話番号・価格はすべて架空のものです。このページはHPのデザイン見本です。
+</footer>
+<div class="bar"><a href="#">電話する</a>｜<a href="#access">地図を見る</a></div>
+<script>
+  const button = document.querySelector('button');
+  button.onclick = () => button.setAttribute('aria-expanded', button.getAttribute('aria-expanded') !== 'true');
+  document.querySelector('nav').onclick = () => button.setAttribute('aria-expanded', 'false');
+</script>
+</body>
+</html>
