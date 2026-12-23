@@ -19,11 +19,17 @@ canvas { position:absolute; left:317px; top:170px; mix-blend-mode:multiply }
 #ig3 .photo { transform-origin:0 0; transform:scale(calc(1080 / 872)) translate(-120px,-260px) }
 .card { position:absolute; inset:304px 168px auto 110px; color:#3a3a3a }
 .logo { font:italic 300 44px/1.1 "Fraunces",serif; letter-spacing:-.055em }
-.next { font-size:17px; margin-top:8px; letter-spacing:.09em }
-dl { border-top:1px solid; margin:22px 0 0; padding-top:20px; display:grid; grid-template-columns:180px 1fr; line-height:47px; font-size:23px; letter-spacing:.045em }
-dt { font-weight:500 }
-dd { margin:0 }
-footer { margin-top:28px; text-align:right; font-size:16px; letter-spacing:.035em }
+#ig2 small { color:#555 }
+.next { margin-top:60px; font-size:24px; letter-spacing:.12em }
+.date { width:510px; margin-top:44px; border-bottom:1px solid; padding:0 0 14px 55px; font-size:28px; white-space:pre }
+.stamp {
+  position:absolute; top:46px; right:20px; width:180px; height:180px;
+  display:grid; place-content:center; text-align:center;
+  transform:rotate(-12deg); color:#667e57; border:6px double; border-radius:50%;
+  font-size:24px; font-weight:500; filter:url(#ink);
+}
+.stamp i { font:italic 300 56px/1.15 "Fraunces",serif }
+footer { position:absolute; top:378px; right:0; font-size:16px; letter-spacing:.035em }
 </style>
 </head>
 <body>
@@ -43,14 +49,16 @@ footer { margin-top:28px; text-align:right; font-size:16px; letter-spacing:.035e
   <img class="photo" src="src/c_card.png" alt="">
   <div class="card">
     <div class="logo">kasumiro</div>
-    <div class="next">NEXT ― ホームページ</div>
-    <dl>
-      <dt>STYLE</dt><dd>写真で選べる</dd>
-      <dt>MENU</dt><dd>料金をそのまま</dd>
-      <dt>STAFF</dt><dd>2名の紹介</dd>
-      <dt>ACCESS</dt><dd>地図つき</dd>
-      <dt>予約ボタン</dt><dd>いつも画面の下に</dd>
-    </dl>
+    <div class="next">次回のご予約</div>
+    <div class="date">　月　　 日（　　）　　 ：　</div>
+    <svg width="0" height="0" aria-hidden="true">
+      <filter id="ink">
+        <feTurbulence baseFrequency=".43" numOctaves="3" seed="4"/>
+        <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.8 0 0 0 .02"/>
+        <feComposite in="SourceGraphic" operator="in"/>
+      </filter>
+    </svg>
+    <div class="stamp"><i>24h</i>WEB予約</div>
     <footer>※架空のお店です／画像はイメージです　design: ITTEN</footer>
   </div>
 </article>
