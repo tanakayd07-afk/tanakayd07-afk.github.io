@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>SUZUNAMI COFFEE</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body { margin:0; font:400 20px/1.5 "IBM Plex Mono","BIZ UDGothic",monospace }
+article { position:relative; isolation:isolate; width:1080px; height:1350px }
+.photo { position:absolute; inset:0; z-index:-1 }
+small { position:absolute; left:54px; bottom:48px; font-size:17px }
+#ig1 { color:white }
+.label { position:absolute; left:54px; top:48px; font-size:22px }
+#ig1 strong { position:absolute; bottom:72px; right:72px; text-align:right; font:700 56px/64px "BIZ UDGothic" }
+#ig2 { color:#272727 }
+#ig2 strong { position:absolute; top:44px; left:54px; font:700 40px/1.42 "BIZ UDGothic" }
+canvas { position:absolute; left:305px; top:185px; mix-blend-mode:multiply }
+.receipt { position:absolute; left:330px; top:254px; width:376px; text-align:center; font-size:23px }
+.title { font-size:36px; font-weight:500; margin-bottom:14px }
+.rule { font-size:31px; margin:36px 0 }
+.item { display:flex; justify-content:space-between; align-items:baseline; line-height:2.55 }
+.item span { flex:1; text-align:center }
+.item b { font-weight:400; width:2em; text-align:right }
+.note { line-height:1.8; font-size:21px }
+.credit { margin-top:66px; font-size:22px }
+</style>
+</head>
+<body>
+<article id="ig1">
+  <img class="photo" src="src/a_pin.png" alt="">
+  <div class="label">SUZUNAMI COFFEE ― website</div>
+  <strong>お店の場所、<br>ひと目で。</strong>
+  <small>※架空のお店です。画像はイメージです。</small>
+</article>
+<article id="ig2">
+  <img class="photo" src="src/b_phone.png" alt="">
+  <img hidden src="../cafe-v3/screens/sp.png" alt="">
+  <canvas width="464" height="989" aria-label="すずなみ珈琲のスマホ表示"></canvas>
+  <strong>指が届くところに、<br>地図と電話。</strong>
+  <small>※架空のお店です。画像はイメージです。</small>
+</article>
+<article id="ig3">
+  <img class="photo" src="src/c_receipt.png" alt="">
+  <div class="receipt">
+    <div class="title">SUZUNAMI COFFEE</div>
+    すずなみ珈琲 ホームページ
+    <div class="rule">--------------------</div>
+    <div class="item">トップページ <span>........</span> <b>1</b></div>
+    <div class="item">メニュー <span>............</span> <b>1</b></div>
+    <div class="item">店内・席の案内 <span>......</span> <b>1</b></div>
+    <div class="item">アクセス・地図 <span>......</span> <b>1</b></div>
+    <div class="item">電話・地図ボタン <span>....</span> <b>固定</b></div>
+    <div class="item">スマホ表示 <span>..........</span> <b>対応</b></div>
+    <div class="rule">--------------------</div>
+    <div class="note">※架空のお店です<br>画像はイメージです</div>
+    <div class="credit">design: ITTEN</div>
+  </div>
+</article>
+<script>
+const [phone, site] = document.querySelectorAll('#ig2 img');
+const canvas = document.querySelector('canvas');
+const {width, height} = canvas;
+const ctx = canvas.getContext('2d');
+Promise.all([phone.decode(), site.decode()]).then(() => {
+  // Read the screen area only. Keep the photograph underneath intact.
+  ctx.drawImage(phone, -305, -185);
+  const mask = ctx.getImageData(0, 0, width, height);
+  const pixels = mask.data;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 4;
+      const r = pixels[i], g = pixels[i+1];
+      // Exclude the dark bezel and warm fingertip. Multiply preserves the neutral shadow.
+      const edge = Math.max(0, Math.min(1, (g - 96) / 80));
+      const finger = x > 350 && y > 735 && y < x + 449 ? Math.max(0, Math.min(1, (r - g - 5) / 10)) : 0;
+      pixels[i+3] = 255 * edge * (1 - finger);
+    }
+  }
+  ctx.putImageData(mask, 0, 0);
+  ctx.globalCompositeOperation = 'source-in';
+  const scale = Math.max(width / site.width, height / site.height);
+  ctx.drawImage(site, (width - site.width * scale) / 2, 0, site.width * scale, site.height * scale);
+});
+</script>
+</body>
+</html>
