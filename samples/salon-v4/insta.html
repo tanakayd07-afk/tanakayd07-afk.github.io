@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>kasumiro — website</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;1,300&amp;family=Zen+Kaku+Gothic+New:wght@400;500&amp;display=swap">
+<style>
+body { margin:0; font:400 20px/1.5 "Zen Kaku Gothic New", sans-serif }
+article { width:1080px; height:1350px; position:relative; overflow:hidden; isolation:isolate }
+.photo { position:absolute; inset:0; z-index:-1 }
+small { position:absolute; left:54px; bottom:48px; font-size:17px }
+#ig1 { color:white }
+.label { position:absolute; left:54px; top:48px; font:300 25px "Fraunces",serif }
+#ig2 { color:#333 }
+.caption { position:absolute; right:48px; top:52px; font-size:30px }
+canvas { position:absolute; left:317px; top:170px; mix-blend-mode:multiply }
+/* Enlarge the 872 × 1090 crop from (120, 260). */
+#ig3 .photo { transform-origin:0 0; transform:scale(calc(1080 / 872)) translate(-120px,-260px) }
+.card { position:absolute; inset:304px 168px auto 110px; color:#3a3a3a }
+.logo { font:italic 300 44px/1.1 "Fraunces",serif; letter-spacing:-.055em }
+.next { font-size:17px; margin-top:8px; letter-spacing:.09em }
+dl { border-top:1px solid; margin:22px 0 0; padding-top:20px; display:grid; grid-template-columns:180px 1fr; line-height:47px; font-size:23px; letter-spacing:.045em }
+dt { font-weight:500 }
+dd { margin:0 }
+footer { margin-top:28px; text-align:right; font-size:16px; letter-spacing:.035em }
+</style>
+</head>
+<body>
+<article id="ig1">
+  <img class="photo" src="src/a_check.png" alt="">
+  <div class="label"><i>kasumiro</i> — website</div>
+  <small>※架空のお店です。画像はイメージです。</small>
+</article>
+<article id="ig2">
+  <img class="photo" src="src/b_phone.png" alt="">
+  <img hidden src="screens/sp.png" alt="">
+  <canvas width="440" height="952" aria-label="kasumiroのスマホ表示"></canvas>
+  <div class="caption">施術中でも、予約は入る。</div>
+  <small>※架空のお店です。画像はイメージです。</small>
+</article>
+<article id="ig3">
+  <img class="photo" src="src/c_card.png" alt="">
+  <div class="card">
+    <div class="logo">kasumiro</div>
+    <div class="next">NEXT ― ホームページ</div>
+    <dl>
+      <dt>STYLE</dt><dd>写真で選べる</dd>
+      <dt>MENU</dt><dd>料金をそのまま</dd>
+      <dt>STAFF</dt><dd>2名の紹介</dd>
+      <dt>ACCESS</dt><dd>地図つき</dd>
+      <dt>予約ボタン</dt><dd>いつも画面の下に</dd>
+    </dl>
+    <footer>※架空のお店です／画像はイメージです　design: ITTEN</footer>
+  </div>
+</article>
+<script>
+const [phone, site] = document.querySelectorAll('#ig2 img');
+const canvas = document.querySelector('canvas');
+const {width, height, offsetLeft, offsetTop} = canvas;
+const ctx = canvas.getContext('2d');
+const clamp = n => Math.max(0, Math.min(1, n));
+Promise.all([phone.decode(), site.decode()]).then(() => {
+  ctx.drawImage(phone, -offsetLeft, -offsetTop);
+  const mask = ctx.getImageData(0, 0, width, height);
+  const pixels = mask.data;
+  // Mask the dark bezel and fingertip. Multiply keeps the shadow on the screen.
+  for (let i = 0; i < pixels.length; i += 4) {
+    const r = pixels[i], g = pixels[i+1];
+    const screen = clamp((g - 80) / 110);
+    const finger = i >= 880 * width * 4
+      ? clamp((r - g - 4) / 10) * clamp((245 - g) / 28) : 0;
+    // Keep the pale nail highlight inside the fingertip.
+    const x = (i / 4) % width, y = Math.floor(i / 4 / width);
+    if (Math.hypot(x - 217, y - 921) < 16) { pixels[i+3] = 0; continue; }
+    pixels[i+3] = 255 * screen * (1 - finger);
+  }
+  ctx.putImageData(mask, 0, 0);
+  ctx.globalCompositeOperation = 'source-in';
+  ctx.drawImage(site, 0, 0, width, height);
+});
+</script>
+</body>
+</html>
