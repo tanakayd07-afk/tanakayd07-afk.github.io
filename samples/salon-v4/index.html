@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>kasumiro（かすみいろ）</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;1,300&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside>これはHPのデザイン見本です。kasumiroは架空のお店で、実在しません。</aside>
+  <header>
+    <a class="logo" href="#">kasumiro</a>
+    <nav aria-label="ページ内メニュー">
+      <a href="#style">STYLE</a>
+      <a href="#menu">MENU</a>
+      <a href="#staff">STAFF</a>
+      <a href="#access">ACCESS</a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <svg viewBox="0 0 390 410" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <path id="strand" d="M-40 405 C140 305 338 485 415 54"/>
+          <g id="lock">
+            <use href="#strand"/>
+            <use href="#strand" transform="translate(0 8) rotate(1 415 54)"/>
+            <use href="#strand" transform="translate(0 16) rotate(2 415 54)"/>
+            <use href="#strand" transform="translate(0 24) rotate(3 415 54)"/>
+          </g>
+        </defs>
+        <use href="#lock"/>
+        <use href="#lock" transform="translate(0 32) rotate(4 415 54)"/>
+        <use href="#lock" transform="translate(0 64) rotate(8 415 54)"/>
+        <use href="#lock" transform="translate(0 96) rotate(12 415 54)"/>
+      </svg>
+      <h1>kasumiro</h1>
+      <p>くすみカラーと、扱いやすいカット。</p>
+    </div>
+    <section id="style">
+      <h2>STYLE</h2>
+      <ol tabindex="0" aria-label="ヘアカラー">
+        <li><span>01</span>くすみベージュ</li>
+        <li><span>02</span>グレージュ</li>
+        <li><span>03</span>オリーブ</li>
+      </ol>
+    </section>
+    <section id="menu">
+      <h2>MENU</h2>
+      <dl>
+        <dt>カット</dt><dd>5,500</dd>
+        <dt>カラー</dt><dd>7,700</dd>
+        <dt>カット＋カラー</dt><dd>12,100</dd>
+      </dl>
+      <small>価格はすべて架空です。</small>
+    </section>
+    <section id="staff">
+      <h2>STAFF</h2>
+      <ul><li>水野 すみれ</li><li>藤井 凪</li></ul>
+    </section>
+    <section id="access">
+      <h2>ACCESS</h2>
+      <p>かすみ野駅から徒歩5分</p>
+      <p>架空県かすみ野市若葉町1-2-3</p>
+      <p>10:00-19:00　火曜休み</p>
+    </section>
+  </main>
+  <button popovertarget="demo">ネットで予約する</button>
+  <div id="demo" popover>架空のお店のため、予約はできません。</div>
+</body>
+</html>
