@@ -35,6 +35,8 @@ figcaption { text-align:right; font-size:10px; color:#6E6760 }
 section,footer { width:min(88%,1120px); margin:var(--space) auto 0; border-top:var(--rule); padding-top:24px }
 h2 { font:500 48px/1 var(--serif); margin-bottom:40px }
 b { font:500 120px/.9 var(--serif); vertical-align:middle }
+h2,h2 b { font-variant-numeric:lining-nums }
+h3,.portrait p,#shop p { line-break:strict; word-break:keep-all }
 .concept h2 { font-size:34px }
 .concept div { width:60%; padding-top:28px }
 h3,#shop p { font:500 32px/1.7 var(--min); margin-bottom:24px; text-wrap:balance }
@@ -68,6 +70,7 @@ footer div { font-size:min(16vw,160px); color:#D9D2C7 }
   .intro { margin-top:28px }
   #access dl { column-gap:12px }
 }
+@media(min-width:761px) { .concept h3 br { display:none } }
 @media(max-width:760px) {
   :root { --space:96px; scroll-padding-bottom:var(--bottom) }
   body { padding-bottom:var(--bottom) }
