@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>kasumiro — 予約の流れと手数料の試算</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;1,300&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+<style>
+:root { --paper:#F3F0EA; --sage:#8A9A7B; --red:#B5654A }
+* { box-sizing:border-box }
+body { margin:0; font:500 28px/1.5 "Zen Kaku Gothic New",sans-serif; color:#222 }
+article { position:relative; width:1080px; height:1350px; padding:90px 68px 0; background:var(--paper) }
+h1,h2,p { margin:0; font-weight:500 }
+h1 { font-size:46px; letter-spacing:.055em }
+footer { position:absolute; inset:auto 68px 56px; display:flex; justify-content:space-between; font-size:20px; font-weight:400 }
+section { margin-top:76px }
+section+section { border-top:1px solid #2224; margin-top:72px; padding-top:60px }
+h2 { font-size:29px; letter-spacing:.08em; margin-bottom:32px }
+.flow { display:grid; grid-template-columns:268px 136px 282px 112px 146px; grid-template-rows:100px 100px; row-gap:44px; align-items:center }
+.box { position:relative; display:grid; place-items:center; height:100px; border:2px solid; border-radius:22px }
+.join { grid-row:span 2 }
+.arrow { position:relative; background:#222; height:1.5px; margin:0 14px }
+.arrow::after { content:""; position:absolute; right:0; top:50%; width:12px; height:12px; border-top:1.5px solid; border-right:1.5px solid; transform:translateY(-50%) rotate(45deg) }
+small { position:absolute; top:calc(100% + 15px); white-space:nowrap; color:var(--red); font-size:24px }
+.direct { background:var(--sage); border-color:var(--sage); color:var(--paper) }
+.direct small { color:var(--sage); font-weight:700 }
+em { font:italic 300 34px "Fraunces",serif; letter-spacing:-.055em }
+#ig2 { padding-top:155px }
+#ig2 h1 { font-size:36px }
+.amounts { margin:148px 0 78px; display:flex; align-items:center; justify-content:center; gap:38px; color:var(--sage); font-size:58px }
+.amounts span { font:300 158px/1 "Fraunces",serif; letter-spacing:-.065em; margin-right:12px }
+.amounts del,.amounts div { display:flex; align-items:center; gap:12px }
+.amounts del { color:var(--red); text-decoration:none; position:relative; font-size:46px }
+del::after { content:""; position:absolute; inset:51% 0 auto; height:4px; background:currentColor }
+.amounts del span { font-size:133px }
+.amounts i { width:98px; margin:0; height:2px; color:#222 }
+.year { text-align:center; font-size:62px; font-weight:700; letter-spacing:.05em }
+.assumptions { margin-top:142px; padding-top:42px; border-top:1px solid #2224; line-height:1.95; font-weight:400; font-size:26px }
+#ig3 h1 { text-align:center; font-size:40px }
+.phone { position:relative; margin:62px auto 0; width:460px; border:2px solid; border-radius:46px; overflow:hidden }
+.phone img { display:block; width:100% }
+/* The fixed button occupies the last 72px of the 844px capture. */
+.phone::after { content:""; position:absolute; inset:0 0 calc(100% * 72 / 844); background:var(--paper); opacity:.65 }
+</style>
+</head>
+<body>
+<article id="ig1">
+  <h1>新規は予約サイト、<br>常連さんはお店のページへ。</h1>
+  <section>
+    <h2>いま</h2>
+    <div class="flow">
+      <div class="box">新規のお客さま</div>
+      <svg class="join" width="136" height="244" aria-hidden="true">
+        <path d="M14 50 H44 Q57 50 57 63 V181 Q57 194 44 194 H14 M57 122 H122 M113 113 L122 122 113 131" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <div class="box join">予約サイト<small>予約ごとに手数料</small></div>
+      <i class="arrow join"></i><div class="box join">来店</div>
+      <div class="box">常連さん</div>
+    </div>
+  </section>
+  <section>
+    <h2>これから</h2>
+    <div class="flow">
+      <div class="box">新規のお客さま</div><i class="arrow"></i>
+      <div class="box">予約サイト</div><i class="arrow"></i><div class="box">来店</div>
+      <div class="box">常連さん</div><i class="arrow"></i>
+      <div class="box direct"><div><em>kasumiro</em> のページ</div><small>予約ごとの手数料なし※</small></div>
+      <i class="arrow"></i><div class="box">来店</div>
+    </div>
+  </section>
+  <footer>※架空のお店です。<span>※予約システムの無料プランを使う場合</span></footer>
+</article>
+<article id="ig2">
+  <h1>常連さんの予約だけ移すと、</h1>
+  <div class="amounts">
+    <del>月 <span>19,200</span>円</del><i class="arrow"></i><div><span>0</span>円</div>
+  </div>
+  <p class="year">1年で 約23万円</p>
+  <div class="assumptions">
+    ・常連さんの予約 月120件<br>
+    ・平均の施術料金 8,000円<br>
+    ・予約サイトの負担を予約1件あたり2%と仮定<br>
+    ・お店のページは予約システムの無料プランを使う場合
+  </div>
+  <footer>※架空のお店での試算です。実際の手数料は契約プランで変わります。</footer>
+</article>
+<article id="ig3">
+  <h1>常連さんは、ここから。</h1>
+  <div class="phone"><img src="screens/sp.png" alt="kasumiroのスマホ画面とネットで予約するボタン"></div>
+  <footer>※架空のお店です。</footer>
+</article>
+</body>
+</html>
