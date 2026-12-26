@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>kasumiro — website</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;1,300&amp;family=Zen+Kaku+Gothic+New:wght@400;500&amp;display=swap">
+<style>
+body { margin:0; font:400 20px/1.5 "Zen Kaku Gothic New", sans-serif }
+article { width:1080px; height:1350px; position:relative; overflow:hidden; isolation:isolate }
+.photo { position:absolute; inset:0; z-index:-1 }
+small { position:absolute; left:54px; bottom:48px; font-size:17px }
+#ig1 { color:white }
+.label { position:absolute; left:54px; top:48px; font:300 25px "Fraunces",serif }
+#ig2 { color:#333 }
+.caption { position:absolute; right:48px; top:52px; font-size:30px }
+canvas { position:absolute; left:317px; top:170px; mix-blend-mode:multiply }
+/* Enlarge the 872 × 1090 crop from (120, 260). */
+#ig3 .photo { transform-origin:0 0; transform:scale(calc(1080 / 872)) translate(-120px,-260px) }
+.card { position:absolute; inset:304px 168px auto 110px; color:#3a3a3a }
+.logo { font:italic 300 44px/1.1 "Fraunces",serif; letter-spacing:-.055em }
+#ig2 small { color:#555 }
+.next { margin-top:60px; font-size:24px; letter-spacing:.12em }
+.date { width:510px; margin-top:44px; border-bottom:1px solid; padding:0 0 14px 55px; font-size:28px; white-space:pre }
+.stamp {
+  position:absolute; top:46px; right:20px; width:180px; height:180px;
+  display:grid; place-content:center; text-align:center;
+  transform:rotate(-12deg); color:#667e57; border:6px double; border-radius:50%;
+  font-size:24px; font-weight:500; filter:url(#ink);
+}
+.stamp i { font:italic 300 56px/1.15 "Fraunces",serif }
+footer { position:absolute; top:378px; right:0; font-size:16px; letter-spacing:.035em }
+</style>
+</head>
+<body>
+<article id="ig1">
+  <img class="photo" src="src/a_check.png" alt="">
+  <div class="label"><i>kasumiro</i> — website</div>
+  <small>※架空のお店です。画像はイメージです。</small>
+</article>
+<article id="ig2">
+  <img class="photo" src="src/b_phone.png" alt="">
+  <img hidden src="screens/sp.png" alt="">
+  <canvas width="440" height="952" aria-label="kasumiroのスマホ表示"></canvas>
+  <div class="caption">施術中でも、予約は入る。</div>
+  <small>※架空のお店です。画像はイメージです。</small>
+</article>
+<article id="ig3">
+  <img class="photo" src="src/c_card.png" alt="">
+  <div class="card">
+    <div class="logo">kasumiro</div>
+    <div class="next">次回のご予約</div>
+    <div class="date">　月　　 日（　　）　　 ：　</div>
+    <svg width="0" height="0" aria-hidden="true">
+      <filter id="ink">
+        <feTurbulence baseFrequency=".43" numOctaves="3" seed="4"/>
+        <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.8 0 0 0 .02"/>
+        <feComposite in="SourceGraphic" operator="in"/>
+      </filter>
+    </svg>
+    <div class="stamp"><i>24h</i>WEB予約</div>
+    <footer>※架空のお店です／画像はイメージです　design: ITTEN</footer>
+  </div>
+</article>
+<script>
+const [phone, site] = document.querySelectorAll('#ig2 img');
+const canvas = document.querySelector('canvas');
+const {width, height, offsetLeft, offsetTop} = canvas;
+const ctx = canvas.getContext('2d');
+const clamp = n => Math.max(0, Math.min(1, n));
+Promise.all([phone.decode(), site.decode()]).then(() => {
+  ctx.drawImage(phone, -offsetLeft, -offsetTop);
+  const mask = ctx.getImageData(0, 0, width, height);
+  const pixels = mask.data;
+  // Mask the dark bezel and fingertip. Multiply keeps the shadow on the screen.
+  for (let i = 0; i < pixels.length; i += 4) {
+    const r = pixels[i], g = pixels[i+1];
+    const screen = clamp((g - 80) / 110);
+    const finger = i >= 880 * width * 4
+      ? clamp((r - g - 4) / 10) * clamp((245 - g) / 28) : 0;
+    // Keep the pale nail highlight inside the fingertip.
+    const x = (i / 4) % width, y = Math.floor(i / 4 / width);
+    if (Math.hypot(x - 217, y - 921) < 16) { pixels[i+3] = 0; continue; }
+    pixels[i+3] = 255 * screen * (1 - finger);
+  }
+  ctx.putImageData(mask, 0, 0);
+  ctx.globalCompositeOperation = 'source-in';
+  ctx.drawImage(site, 0, 0, width, height);
+});
+</script>
+</body>
+</html>
