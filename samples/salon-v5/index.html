@@ -68,6 +68,7 @@ figure:last-child img { width:69%; height:182px }
 .course { padding-bottom:19px; border-bottom:1px solid #f1ece360 }
 .course+.course { margin-top:28px }
 .course img { height:104px; object-position:50% 60% }
+.course:first-child img { object-position:50% 71% }
 .price { display:flex; align-items:baseline; justify-content:space-between; margin:12px 0 4px; font-size:17px; letter-spacing:0 }
 .price span { font-size:14px; white-space:nowrap }
 .price b { font-size:19px; font-weight:400 }
@@ -95,9 +96,16 @@ nav a { flex:1; text-align:center; line-height:56px; letter-spacing:.12em; font-
 nav span { opacity:.55 }
 @keyframes settle { from { transform:scale(1.06) } to { transform:scale(1) } }
 @keyframes focus { from { opacity:0; filter:blur(9px) } to { opacity:1; filter:blur(0) } }
+@keyframes lift { from { transform:translateY(24px) } to { transform:translateY(0) } }
+@keyframes appear { from { opacity:0 } to { opacity:1 } }
 @keyframes rise { from { opacity:0; transform:translateY(24px) } to { opacity:1; transform:translateY(0) } }
 @media (prefers-reduced-motion:no-preference) {
+  /* Keep photographs opaque during entry so they never fade through grey. */
   .waiting { opacity:0 }
+  :is(.name,figure,.course,.staff,.place).waiting { opacity:1 }
+  :is(.name,figure,.course,.staff,.place).waiting :is(h2,p,figcaption) { opacity:0 }
+  :is(.name,figure,.course,.staff,.place).shown { animation:lift 1s ease-out both }
+  :is(.name,figure,.course,.staff,.place).shown :is(p,figcaption,h2:not(figure h2)) { animation:appear 1s ease-out both }
   .shown { animation:rise 1s ease-out both }
   figure.shown h2 { animation:rise 1s .2s ease-out both }
 }
@@ -141,7 +149,7 @@ nav span { opacity:.55 }
   </section>
   <section class="menu">
     <div class="course">
-      <img src="img/p3_towel.jpg" alt="">
+      <img src="img/p5_water.jpg" alt="">
       <h2 class="price">ヘッドスパ<span>60分　<b>6,600円</b></span></h2>
       <p>はじめての方はこちら</p>
     </div>
@@ -189,9 +197,14 @@ const observer = new IntersectionObserver(entries => {
     observer.unobserve(entry.target);
   }
 }, {rootMargin:'0px 0px -56px'});
-document.querySelectorAll('.intro p,.name,figure,.course,.staff,.facts p,.place,.end').forEach(block => {
+document.querySelectorAll('.intro p,.name,figure,.course,.staff,.facts p,.place,.end .verse,.end .contacts').forEach(block => {
   block.classList.add('waiting');
-  observer.observe(block);
+  const photo = block.querySelector('img');
+  if (photo) {
+    photo.decode().then(() => observer.observe(block), () => observer.observe(block));
+  } else {
+    observer.observe(block);
+  }
 });
 </script>
 </body>
