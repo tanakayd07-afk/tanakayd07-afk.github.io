@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>head spa nagi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300&amp;family=Noto+Sans+JP:wght@400&amp;family=Shippori+Mincho:wght@400&amp;display=swap">
+<style>
+:root {
+  --paper:#f1ece3; --ink:#2a2622; --green:#3f4a3c; --dark:#1e1915;
+  --serif:"Shippori Mincho",serif;
+  --latin:"Cormorant Garamond",serif;
+  background:var(--dark);
+}
+* { box-sizing:border-box }
+body {
+  width:min(390px,100%); margin:auto; background:var(--paper); color:var(--ink);
+  font:400 13px/1.9 "Noto Sans JP",sans-serif; letter-spacing:.06em;
+  padding-bottom:56px;
+}
+img { display:block; width:100%; object-fit:cover }
+h1,h2,p,figure { margin:0; font-weight:400 }
+h1,h2,.verse,.intro,.end,.price { font-family:var(--serif) }
+a { color:inherit; text-decoration:none }
+a:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.hero,.intro { position:relative; overflow:hidden; isolation:isolate; color:var(--paper); background:var(--dark) }
+.hero { height:100svh; min-height:475px }
+.hero img,.intro::before {
+  position:absolute; inset:0; z-index:-2; height:100%; width:100%;
+}
+.hero img { animation:settle 7s ease-out both }
+.hero::after {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(transparent 50%,rgba(30,25,21,.85) 92%);
+}
+.verse { writing-mode:vertical-rl; font-size:32px; line-height:1.72; letter-spacing:.19em }
+.verse span { display:block }
+.hero .verse { position:absolute; top:8%; right:7% }
+.hero .verse span { animation:focus 1s both }
+.hero .verse span:nth-child(2) { animation-delay:.6s }
+.hero .verse span:nth-child(3) { animation-delay:1.2s }
+.signature { position:absolute; left:7%; bottom:80px }
+h1 { font:italic 300 44px/1.2 var(--latin); letter-spacing:-.025em; margin-bottom:10px }
+small { display:block; font-size:10px; letter-spacing:.04em; margin-top:15px }
+.intro { padding:90px 11%; font-size:20px; line-height:2; letter-spacing:.11em; color:white }
+.intro::before { content:""; background:url(img/p3_towel.jpg) center/cover; filter:blur(23px) brightness(.45); transform:scale(1.25) }
+.intro p+p { margin-top:90px }
+.intro p:nth-child(2) { text-align:right }
+.name { margin:86px 0 80px 9% }
+.name h2 { display:flex; gap:22px; align-items:center; color:var(--green); font-size:21px; margin-bottom:28px }
+.name i { font:italic 300 114px/.95 var(--latin); letter-spacing:-.055em }
+.name img { width:83%; margin:40px 0 0 auto }
+.ritual { padding:20px 0 76px }
+figure { position:relative; padding:0 7% }
+figure+figure { margin-top:46px }
+figure img { width:63%; height:158px }
+figure h2 { position:absolute; right:14%; top:6px; color:var(--green); font-size:66px }
+figcaption { margin-top:13px; font-size:12px }
+figure:nth-child(even) h2 { left:10%; right:auto }
+figure:nth-child(even) img { margin-left:auto }
+figure:nth-child(even) figcaption { text-align:right }
+.close { overflow:hidden; width:59%; margin-left:auto; height:141px }
+.close img { width:100%; height:100%; transform:scale(1.65); object-position:center 67% }
+figure:nth-child(3) img { width:57%; height:214px }
+figure:last-child img { width:69%; height:182px }
+.menu { padding:55px 7%; background:var(--dark); color:var(--paper) }
+.course { padding-bottom:19px; border-bottom:1px solid #f1ece360 }
+.course+.course { margin-top:28px }
+.course img { height:104px; object-position:50% 60% }
+.price { display:flex; align-items:baseline; justify-content:space-between; margin:12px 0 4px; font-size:17px; letter-spacing:0 }
+.price span { font-size:14px; white-space:nowrap }
+.price b { font-size:19px; font-weight:400 }
+.course:last-child .price { flex-wrap:wrap }
+.course:last-child .price span { margin-left:auto }
+.staff { padding:82px 8% 54px }
+.staff h2,.place h2 { font-size:20px; line-height:1.9; margin-bottom:32px }
+.portrait { display:flex; gap:7%; align-items:center }
+.portrait img { width:78% }
+.portrait p { writing-mode:vertical-rl; font:16px var(--serif); letter-spacing:.12em }
+.facts { margin:0 8%; border-top:1px solid #3f4a3c66 }
+.facts p { padding:20px 0; border-bottom:1px solid #3f4a3c66 }
+.place { padding:84px 0 }
+.place img { height:320px; object-position:center 56% }
+.place h2 { margin:32px 8% 15px }
+.place p { margin:0 8% }
+.end { padding:78px 9% 32px; background:var(--dark); color:var(--paper) }
+.end .verse { margin:0 auto 72px; font-size:26px }
+.contacts { border-top:1px solid #f1ece35c }
+.contacts p { font-size:17px; padding:17px 0; border-bottom:1px solid #f1ece35c }
+.contacts span { float:right }
+.end small { margin-top:35px; font-family:"Noto Sans JP",sans-serif }
+nav { display:flex; position:fixed; bottom:0; width:min(390px,100%); background:var(--green); color:var(--paper); z-index:2; align-items:center }
+nav a { flex:1; text-align:center; line-height:56px; letter-spacing:.12em; font-size:14px }
+nav span { opacity:.55 }
+@keyframes settle { from { transform:scale(1.06) } to { transform:scale(1) } }
+@keyframes focus { from { opacity:0; filter:blur(9px) } to { opacity:1; filter:blur(0) } }
+@keyframes rise { from { opacity:0; transform:translateY(24px) } to { opacity:1; transform:translateY(0) } }
+@media (prefers-reduced-motion:no-preference) {
+  .waiting { opacity:0 }
+  .shown { animation:rise 1s ease-out both }
+  figure.shown h2 { animation:rise 1s .2s ease-out both }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero img,.hero .verse span { animation:none }
+}
+@media (max-height:600px) {
+  .hero .verse { font-size:25px; top:6% }
+  h1 { font-size:34px; margin-bottom:4px }
+  .signature { bottom:70px; font-size:12px }
+  .signature small { margin-top:6px }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <img src="img/p3_towel.jpg" alt="">
+    <div class="verse"><span>頭を、</span><span>あずける、</span><span>六十分。</span></div>
+    <div class="signature">
+      <h1>head spa nagi</h1>
+      <p>個室ひとつ、予約制のヘッドスパです。<br>はじめての方　60分　6,600円</p>
+      <small>※架空のお店です。画像はイメージです。</small>
+    </div>
+  </section>
+  <section class="intro">
+    <p>画面を見たまま、<br>一日が終わる。</p>
+    <p>ベッドに入っても、<br>考えごとが続く。</p>
+    <p>まずは、<br>何もしない時間を。</p>
+  </section>
+  <section class="name">
+    <h2><i>nagi</i>凪</h2>
+    <p>風がやんで、海が静かになる時間。<br>その言葉から、名前を付けました。</p>
+    <img src="img/p4_room.jpg" alt="">
+  </section>
+  <section class="ritual">
+    <figure><h2>湯</h2><img src="img/p5_water.jpg" alt=""><figcaption>温かいタオルで、首のうしろから。</figcaption></figure>
+    <figure><h2>手</h2><div class="close"><img src="img/p3_towel.jpg" alt=""></div><figcaption>指の腹で、ゆっくり押していきます。</figcaption></figure>
+    <figure><h2>香</h2><img src="img/p7_oil.jpg" alt=""><figcaption>オイルの香りは、3つから選べます。</figcaption></figure>
+    <figure><h2>茶</h2><img src="img/p6_tea.jpg" alt=""><figcaption>終わったら、温かいお茶を一杯。</figcaption></figure>
+  </section>
+  <section class="menu">
+    <div class="course">
+      <img src="img/p3_towel.jpg" alt="">
+      <h2 class="price">ヘッドスパ<span>60分　<b>6,600円</b></span></h2>
+      <p>はじめての方はこちら</p>
+    </div>
+    <div class="course">
+      <img src="img/p7_oil.jpg" alt="">
+      <h2 class="price">ヘッドスパ<span>90分　<b>9,900円</b></span></h2>
+      <p>首と肩まで</p>
+    </div>
+    <div class="course">
+      <img src="img/p4_room.jpg" alt="">
+      <h2 class="price">ヘッドスパ＋眠る時間<span>120分　<b>13,200円</b></span></h2>
+      <p>終わったあと、30分そのまま横になれます</p>
+    </div>
+  </section>
+  <section class="staff">
+    <h2>相談も、施術も、<br>わたしがひとりで担当します。</h2>
+    <div class="portrait"><img src="img/p8_staff.jpg" alt=""><p>担当　凪野 しずか（架空）</p></div>
+  </section>
+  <div class="facts">
+    <p>無理なおすすめはしません。<br>お支払いは、1回ごとです。</p>
+    <p>個室に、ベッドひとつ。<br>着替えは要りません。</p>
+    <p>夜は21時まで。<br>仕事帰りでも間に合います。</p>
+  </div>
+  <section class="place">
+    <img src="img/p9_entrance.jpg" alt="">
+    <h2>白いのれんが、目印です。</h2>
+    <p>○○駅から歩いて6分（架空）<br>11:00〜21:00<br>火曜お休み</p>
+  </section>
+  <footer class="end" id="booking">
+    <div class="verse"><span>頭を、</span><span>あずける、</span><span>六十分。</span></div>
+    <div class="contacts">
+      <p id="line">LINEで予約する <span>→</span></p>
+      <p id="web">ネットで空きを見る <span>→</span></p>
+      <p>電話 <span>→</span></p>
+    </div>
+    <small>※架空のお店です。画像はイメージです。</small>
+  </footer>
+</main>
+<nav><a href="#line">LINEで予約</a><span>｜</span><a href="#web">空きを見る</a></nav>
+<script>
+const observer = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    entry.target.classList.replace('waiting', 'shown');
+    observer.unobserve(entry.target);
+  }
+}, {rootMargin:'0px 0px -56px'});
+document.querySelectorAll('.intro p,.name,figure,.course,.staff,.facts p,.place,.end').forEach(block => {
+  block.classList.add('waiting');
+  observer.observe(block);
+});
+</script>
+</body>
+</html>
